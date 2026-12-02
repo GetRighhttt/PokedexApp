@@ -30,6 +30,12 @@ Tap a move in the **Moves** list to see its type, category, power, accuracy, PP,
 
 ![Bite’s move details, including power, accuracy, and PP](docs/screenshots/move-bite.png)
 
+## Where to catch
+
+Open **Where to catch** from a Pokémon’s detail page and pick a game version. The location cards show recorded encounter methods, levels, conditions, and rates where available. The game picker lists versions that have encounter data in PokéAPI.
+
+![Recorded locations for Sandile in Pokémon Black](docs/screenshots/encounters-sandile.png)
+
 ## Run locally
 
 Open `PokedexApp/PokedexApp.xcodeproj` in Xcode and run the `PokedexApp` scheme on an iPhone simulator. The app bundles the catalogue and fetches artwork and details over the network.

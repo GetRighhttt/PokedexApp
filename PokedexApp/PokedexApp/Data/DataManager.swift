@@ -25,6 +25,13 @@ class PokemonManager: ObservableObject {
         try await fetch(move.move.url, convertKeys: true)
     }
 
+    func getEncounters(for pokemon: Pokemon) async throws -> [EncounterGame] {
+        guard let url = URL(string: pokemon.url) else { throw URLError(.badURL) }
+        let endpoint = url.appendingPathComponent("encounters").absoluteString
+        let areas: [PokemonEncounterArea] = try await fetch(endpoint, convertKeys: true)
+        return EncounterGame.grouped(from: areas)
+    }
+
     func getEvolutionFamily(pokemon: Pokemon, details: PokemonDetail) async throws -> EvolutionStage {
         let species: PokemonSpecies = try await fetch(details.species.url, convertKeys: true)
         guard let chainURL = species.evolutionChain?.url else {

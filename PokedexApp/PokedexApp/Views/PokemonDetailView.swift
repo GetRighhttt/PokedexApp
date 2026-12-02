@@ -41,6 +41,11 @@ struct PokemonDetailView: View {
                     } label: {
                         detailLinkLabel("Evolution", icon: "point.topleft.down.to.point.bottomright.curvepath")
                     }
+                    NavigationLink {
+                        PokemonEncountersView(pokemon: pokemon)
+                    } label: {
+                        detailLinkLabel("Where to catch", icon: "mappin.circle")
+                    }
                     if !details.stats.isEmpty {
                         baseStats(details.stats)
                     }
