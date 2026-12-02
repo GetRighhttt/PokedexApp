@@ -8,43 +8,97 @@
 import SwiftUI
 
 struct Splash: View {
-    @State var animate = false
-    @State var endSplash = false
-    
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isShowingSplash = true
+    @State private var needleAngle = -40.0
+
     var body: some View {
-        
-        /*
-         Fade Animation - realistic example.
-         */
         ZStack {
-            HomePageView()
-            
-            ZStack {
-                Color("bg")
-                Image("pokemon")
-                    .resizable()
-                    .renderingMode(.original)
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: 180, height: 180)
-                    .clipShape(Circle())
-                    .foregroundColor(Color("font"))
-                    .background(Color("bg"))
-                    .cornerRadius(120)
-                    .shadow(color: Color("font"), radius: 10)
+            ContentView()
+                .accessibilityHidden(isShowingSplash)
+                .allowsHitTesting(!isShowingSplash)
+
+            if isShowingSplash {
+                launchScreen
+                    .transition(reduceMotion ? .identity : .opacity)
+                    .zIndex(1)
+                    .task { await playSplash() }
             }
-            .ignoresSafeArea()
-            .onAppear(perform: animateSplash)
-            .opacity(endSplash ? 0 : 1)
         }
     }
-    
-    func animateSplash() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
-            
-            withAnimation(Animation.easeOut(duration: 0.8)) {
-                animate.toggle()
-                endSplash.toggle()
+
+    private var launchScreen: some View {
+        ZStack {
+            Color("GuidePaper").ignoresSafeArea()
+            ContourLines()
+                .foregroundStyle(Color("GuideInk").opacity(0.13))
+                .ignoresSafeArea()
+
+            VStack(spacing: 20) {
+                compass
+                    .accessibilityHidden(true)
+
+                Text("Pokédex")
+                    .font(.system(.largeTitle, design: .serif, weight: .black))
+                    .foregroundStyle(Color("GuideInk"))
+                    .accessibilityAddTraits(.isHeader)
             }
+            .padding(24)
+        }
+    }
+
+    private var compass: some View {
+        let forest = Color(red: 0.09, green: 0.24, blue: 0.20)
+        let ivory = Color(red: 0.96, green: 0.95, blue: 0.91)
+        let gold = Color(red: 0.96, green: 0.87, blue: 0.68)
+
+        return ZStack {
+            Image(systemName: "scope")
+                .font(.system(size: 68, weight: .medium))
+                .foregroundStyle(ivory)
+
+            ZStack {
+                Circle().fill(forest).frame(width: 40, height: 40)
+                Canvas { context, size in
+                    let midpoint = size.height / 2
+                    let left = CGPoint(x: 0, y: midpoint)
+                    let right = CGPoint(x: size.width, y: midpoint)
+                    let north = CGPoint(x: size.width / 2, y: 0)
+                    let south = CGPoint(x: size.width / 2, y: size.height)
+                    context.fill(Path { path in
+                        path.addLines([left, north, right])
+                        path.closeSubpath()
+                    }, with: .color(gold))
+                    context.fill(Path { path in
+                        path.addLines([right, south, left])
+                        path.closeSubpath()
+                    }, with: .color(ivory))
+                }
+                .frame(width: 13, height: 38)
+                Circle().fill(forest).frame(width: 4, height: 4)
+            }
+            .rotationEffect(.degrees(45 + (reduceMotion ? 0 : needleAngle)))
+        }
+        .frame(width: 112, height: 112)
+        .background(forest, in: RoundedRectangle(cornerRadius: 26))
+    }
+
+    @MainActor
+    private func playSplash() async {
+        if !reduceMotion {
+            withAnimation(.spring(response: 0.48, dampingFraction: 0.64)) {
+                needleAngle = 0
+            }
+        }
+
+        do {
+            try await Task.sleep(for: .milliseconds(1050))
+        } catch {
+            return
+        }
+
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) {
+            isShowingSplash = false
         }
     }
 }

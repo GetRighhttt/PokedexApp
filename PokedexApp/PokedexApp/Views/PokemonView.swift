@@ -103,7 +103,7 @@ struct SpecimenPlate: View {
     }
 }
 
-private struct ContourLines: View {
+struct ContourLines: View {
     private static let rings = Path { path in
         for ring in 1...12 {
             let radius = CGFloat(ring) / 10
