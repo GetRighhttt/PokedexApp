@@ -23,36 +23,16 @@ class PokemonManager: ObservableObject {
         return pokemon
     }
     
-    func getDetailedPokemon(id: Int, _ completion:@escaping(PokemonDetail) -> ()) {
-        
-        // call our fetch data method to get the details and return the data or an error
-        Bundle.main.fetchData(url: "https://pokeapi.co/api/v2/pokemon/\(id)/",
-                              model: PokemonDetail.self) { data in
-            completion(data)
-        } failure: { error in
-            print(error)
+    func getDetailedPokemon(pokemon: Pokemon) async throws -> PokemonDetail {
+        guard let url = URL(string: pokemon.url) else {
+            throw URLError(.badURL)
         }
-    }
-    
-    func getPokemonStats(id: Int, _ completion:@escaping(SpecificStat) -> ()) {
-        
-        // call our fetch data method to get the details and return the data or an error
-        Bundle.main.fetchData(url: "https://pokeapi.co/api/v2/pokemon/\(id)/",
-                              model: SpecificStat.self) { data in
-            completion(data)
-        } failure: { error in
-            print(error)
+
+        let (data, response) = try await URLSession.shared.data(from: url)
+        guard let response = response as? HTTPURLResponse, (200..<300).contains(response.statusCode) else {
+            throw URLError(.badServerResponse)
         }
-    }
-    
-    func getPokemonTypes(id: Int, _ completion:@escaping(SpecificType) -> ()) {
-        
-        // call our fetch data method to get the details and return the data or an error
-        Bundle.main.fetchData(url: "https://pokeapi.co/api/v2/pokemon/\(id)/",
-                              model: SpecificType.self) { data in
-            completion(data)
-        } failure: { error in
-            print(error)
-        }
+
+        return try JSONDecoder().decode(PokemonDetail.self, from: data)
     }
 }

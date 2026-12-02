@@ -14,10 +14,19 @@ struct PokemonPage : Codable {
     let results: [Pokemon]
 }
 
-struct Pokemon: Codable, Identifiable, Equatable {
-    let id = UUID()
+struct Pokemon: Codable, Identifiable, Hashable {
     let name: String
     let url: String
+
+    var id: String { url }
+
+    var number: Int? {
+        url.split(separator: "/").last.flatMap { Int($0) }
+    }
+
+    var displayName: String {
+        name.replacingOccurrences(of: "-", with: " ").capitalized
+    }
     
     static var samplePokemon = Pokemon(name: "charmander",
                                        url: "https://pokeapi.co/api/v2/pokemon/4/")
@@ -29,9 +38,22 @@ struct PokemonDetail: Codable {
     let weight: Int
     let stats: [PokemonStats]
     let types: [PokemonTypes]
-    
-    static var samplePokemonDetails = PokemonDetail(id: 0, height: 0, weight: 0, stats: [PokemonStats(base_stat: 0, effort: 0, stat: SpecificStat(name: "charzard", url: "https://pokeapi.co/api/v2/pokemon/4/"))], types: [PokemonTypes(slot: 0, type: SpecificType(name: "charzard", url: "https://pokeapi.co/api/v2/pokemon/4/"))])
-    
+    let moves: [PokemonMove]
+}
+
+struct PokemonMove: Codable, Identifiable {
+    let move: Reference
+
+    var id: String { move.url }
+
+    var displayName: String {
+        move.name.replacingOccurrences(of: "-", with: " ").capitalized
+    }
+
+    struct Reference: Codable {
+        let name: String
+        let url: String
+    }
 }
 
 struct PokemonStats: Codable {

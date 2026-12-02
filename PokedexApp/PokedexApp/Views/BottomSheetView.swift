@@ -18,13 +18,10 @@ struct BottomSheetView: View {
         ZStack {
             VStack {
                 AsyncImage(url: URL(string: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/\(viewModel.getPokemonIndex(pokemon: pokemon)).png")) { image in
-                    
-                    if let image = image {
-                        image
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: dimension, height: dimension)
-                    }
+                    image
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: dimension, height: dimension)
                 } placeholder: {
                     ProgressView()
                         .frame(width: dimension, height: dimension)

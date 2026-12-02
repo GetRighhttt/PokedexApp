@@ -1,9 +1,24 @@
-# PokedexApp
-Building a Pokedex App in SwiftUI using MVVM and clean code.
+# Pokédex
 
+An illustrated Pokémon field guide for iOS, built with SwiftUI. Browse 550 entries, search by name or Pokédex number, and open an entry to see its types, stats, and moves. Bookmark favorites to keep them in the Saved tab.
 
-https://user-images.githubusercontent.com/105057858/203657856-8a356e44-cd3c-4654-86ee-ae23636383d0.MOV
+## Revisiting the app
 
+I built this project to learn SwiftUI. The [original welcome screen](docs/screenshots/before.png) gave me a place to try animation and navigation. When I came back to the app, I wanted it to work as a quick reference, so I made the searchable catalogue the first screen.
 
-https://user-images.githubusercontent.com/105057858/203658153-6e527991-d7ea-4f18-8be9-d15e3592f0d1.MOV
+| Before the redesign | After the redesign |
+| :---: | :---: |
+| ![Previous searchable catalogue with mint cards](docs/screenshots/catalogue-before.png) | ![Field guide catalogue with a featured Sandile entry and topographic cards](docs/screenshots/catalogue.png) |
 
+Once the browsing flow was in place, I gave the catalogue the look of an illustrated field guide. I used a paper palette, contour lines, and a featured entry at the top. Search stays within reach as you browse.
+
+While adding numbers to the cards, I found that the first entry in the bundled list is Sandile, #551. The app used its position in the list and requested artwork and details for Pokémon #001. I switched those lookups to use the ID from each entry's PokéAPI URL.
+
+## Run locally
+
+Open `PokedexApp/PokedexApp.xcodeproj` in Xcode and run the `PokedexApp` scheme on an iPhone simulator. The app bundles the catalogue and fetches artwork and details over the network.
+
+## Original demos
+
+- [Demo 1](https://user-images.githubusercontent.com/105057858/203657856-8a356e44-cd3c-4654-86ee-ae23636383d0.MOV)
+- [Demo 2](https://user-images.githubusercontent.com/105057858/203658153-6e527991-d7ea-4f18-8be9-d15e3592f0d1.MOV)
