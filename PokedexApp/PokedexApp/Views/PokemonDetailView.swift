@@ -26,7 +26,7 @@ struct PokemonDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                artwork
+                artworkWithCry
 
                 switch state {
                 case .loading:
@@ -85,6 +85,20 @@ struct PokemonDetailView: View {
             Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
         }
         .accessibilityLabel(isSaved ? "Remove from Saved" : "Save Pokémon")
+    }
+
+    @ViewBuilder
+    private var artworkWithCry: some View {
+        if #available(iOS 18.4, *),
+           case .loaded(let details) = state,
+           let url = details.cries?.playbackURL,
+           url.scheme == "https" {
+            PokemonCryArtwork(url: url, pokemonName: pokemon.displayName) {
+                artwork
+            }
+        } else {
+            artwork
+        }
     }
 
     private var artwork: some View {

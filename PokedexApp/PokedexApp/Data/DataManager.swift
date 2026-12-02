@@ -21,6 +21,10 @@ class PokemonManager: ObservableObject {
         try await fetch(pokemon.url)
     }
 
+    func getMoveDetails(_ move: PokemonMove) async throws -> MoveDetail {
+        try await fetch(move.move.url, convertKeys: true)
+    }
+
     func getEvolutionFamily(pokemon: Pokemon, details: PokemonDetail) async throws -> EvolutionStage {
         let species: PokemonSpecies = try await fetch(details.species.url, convertKeys: true)
         guard let chainURL = species.evolutionChain?.url else {

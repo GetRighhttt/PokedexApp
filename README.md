@@ -24,6 +24,12 @@ Open **Evolution** from a Pokémon’s detail page to see the whole family tree.
 
 Tap a Pokémon in the tree to change the artwork and highlight its stats. If you’ve tapped **Play sprite**, switching stages plays the newly selected Pokémon’s sprite when available. [Krokorok sprite preview](docs/screenshots/evolution-sprite.png)
 
+## Moves and cries
+
+Tap a move in the **Moves** list to see its type, category, power, accuracy, PP, and description in a sheet. On iOS 18.4 or later, tap a Pokémon’s artwork on its detail page to play its cry when one is available.
+
+![Bite’s move details, including power, accuracy, and PP](docs/screenshots/move-bite.png)
+
 ## Run locally
 
 Open `PokedexApp/PokedexApp.xcodeproj` in Xcode and run the `PokedexApp` scheme on an iPhone simulator. The app bundles the catalogue and fetches artwork and details over the network.

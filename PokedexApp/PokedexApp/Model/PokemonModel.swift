@@ -40,6 +40,14 @@ struct PokemonDetail: Codable {
     let types: [PokemonTypes]
     let moves: [PokemonMove]
     let species: PokemonSpeciesReference
+    let cries: Cries?
+
+    struct Cries: Codable {
+        let latest: URL?
+        let legacy: URL?
+
+        var playbackURL: URL? { latest ?? legacy }
+    }
 }
 
 struct PokemonMove: Codable, Identifiable {
@@ -147,4 +155,40 @@ struct EvolutionStage: Identifiable {
     var id: String { species.url }
     var stages: [EvolutionStage] { [self] + children.flatMap(\.stages) }
     var leafCount: Int { max(1, children.reduce(0) { $0 + $1.leafCount }) }
+}
+
+struct MoveDetail: Decodable {
+    let type: PokemonSpeciesReference
+    let damageClass: PokemonSpeciesReference
+    let power: Int?
+    let accuracy: Int?
+    let pp: Int?
+    let effectChance: Int?
+    let effectEntries: [Effect]
+    let flavorTextEntries: [FlavorText]
+
+    struct Effect: Decodable {
+        let language: PokemonSpeciesReference
+        let shortEffect: String
+    }
+
+    struct FlavorText: Decodable {
+        let language: PokemonSpeciesReference
+        let flavorText: String
+    }
+
+    var summary: String? {
+        if let text = effectEntries.first(where: { $0.language.name == "en" })?.shortEffect {
+            if let effectChance {
+                return Self.singleLine(text.replacingOccurrences(of: "$effect_chance", with: String(effectChance)))
+            }
+            if !text.contains("$effect_chance") { return Self.singleLine(text) }
+        }
+        return flavorTextEntries.last(where: { $0.language.name == "en" })
+            .map { Self.singleLine($0.flavorText) }
+    }
+
+    private static func singleLine(_ text: String) -> String {
+        text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+    }
 }
