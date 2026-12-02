@@ -8,7 +8,7 @@ I built this project to learn SwiftUI. The [original welcome screen](docs/screen
 
 | Before the redesign | After the redesign |
 | :---: | :---: |
-| ![Previous searchable catalogue with mint cards](docs/screenshots/catalogue-before.png) | ![Field guide catalogue with a featured Sandile entry and topographic cards](docs/screenshots/catalogue.png) |
+| <img src="docs/screenshots/catalogue-before.png" width="280" alt="Previous searchable catalogue with mint cards"> | <img src="docs/screenshots/catalogue.png" width="280" alt="Field guide catalogue with a featured Sandile entry and topographic cards"> |
 
 Once the browsing flow was in place, I gave the catalogue the look of an illustrated field guide. I used a paper palette, contour lines, and a featured entry at the top. Search stays within reach as you browse.
 
@@ -20,7 +20,7 @@ Open **Evolution** from a Pokémon’s detail page to see the whole family tree.
 
 | Sandile’s evolution line | Applin’s branching evolutions |
 | :---: | :---: |
-| ![Sandile, Krokorok, and Krookodile with level requirements and comparable stats](docs/screenshots/evolution-sandile.png) | ![Applin branches into Flapple, Appletun, or Dipplin based on the item used](docs/screenshots/evolution-applin.png) |
+| <img src="docs/screenshots/evolution-sandile.png" width="280" alt="Sandile, Krokorok, and Krookodile with level requirements and comparable stats"> | <img src="docs/screenshots/evolution-applin.png" width="280" alt="Applin branches into Flapple, Appletun, or Dipplin based on the item used"> |
 
 Tap a Pokémon in the tree to change the artwork and highlight its stats. If you’ve tapped **Play sprite**, switching stages plays the newly selected Pokémon’s sprite when available. [Krokorok sprite preview](docs/screenshots/evolution-sprite.png)
 
@@ -28,13 +28,13 @@ Tap a Pokémon in the tree to change the artwork and highlight its stats. If you
 
 Tap a move in the **Moves** list to see its type, category, power, accuracy, PP, and description in a sheet. On iOS 18.4 or later, tap a Pokémon’s artwork on its detail page to play its cry when one is available.
 
-![Bite’s move details, including power, accuracy, and PP](docs/screenshots/move-bite.png)
+<img src="docs/screenshots/move-bite.png" width="280" alt="Bite’s move details, including power, accuracy, and PP">
 
 ## Where to catch
 
 Open **Where to catch** from a Pokémon’s detail page and pick a game version. The location cards show recorded encounter methods, levels, conditions, and rates where available. The game picker lists versions that have encounter data in PokéAPI.
 
-![Recorded locations for Sandile in Pokémon Black](docs/screenshots/encounters-sandile.png)
+<img src="docs/screenshots/encounters-sandile.png" width="280" alt="Recorded locations for Sandile in Pokémon Black">
 
 ## Run locally
 
