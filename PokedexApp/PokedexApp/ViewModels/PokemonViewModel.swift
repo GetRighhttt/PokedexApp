@@ -50,9 +50,6 @@ final class ViewModel: ObservableObject {
         savedPokemonIDs = ids
     }
 
-    func getPokemonIndex(pokemon: Pokemon) -> Int {
-        pokemon.number ?? 0
-    }
     
     func getDetails(pokemon: Pokemon) async throws -> PokemonDetail {
         try await pokemonManager.getDetailedPokemon(pokemon: pokemon)

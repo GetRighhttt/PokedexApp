@@ -50,7 +50,7 @@ struct PokemonDetailView: View {
                 Button {
                     showSprite = true
                 } label: {
-                    Label("View sprite and source", systemImage: "photo")
+                    Label("View artwork and sprites", systemImage: "photo")
                         .frame(minHeight: 44)
                 }
             }
