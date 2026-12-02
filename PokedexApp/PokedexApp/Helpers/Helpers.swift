@@ -5,20 +5,10 @@
 //  Created by Stefan Bayne on 11/23/22.
 //
 
-/**
- Place for Helper functions
- */
 import Foundation
 
-/**
- Making an extension allows us to generically call these methods on any file we want.
- This maximizes the reusability of the code.
- */
 extension Bundle {
-    
-    /**
-     Method to decode data.
-     */
+    /// Requires valid JSON in the app bundle and traps if the resource is missing or invalid.
     func decode<T:Decodable>(file: String) -> T {
         
         guard let url = self.url(forResource: file, withExtension: nil) else {
@@ -36,10 +26,7 @@ extension Bundle {
         
         return loadedData
     }
-    
-    /**
-     Method to fetch Data from api using completion handlers.
-     */
+
     func fetchData<T: Decodable>(url: String, model: T.Type,
                                  completion: @escaping(T) ->(),
                                  failure: @escaping(Error) -> ()) {

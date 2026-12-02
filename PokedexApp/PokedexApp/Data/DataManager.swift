@@ -7,16 +7,10 @@
 
 import Foundation
 
-/**
- Makes it easier for us to retrieve data in ViewModel
- */
-
 class PokemonManager: ObservableObject {
     
-    // gets the list of all pokemon
     func getPokemon() -> [Pokemon] {
         
-        // decode and get the results.
         let data: PokemonPage = Bundle.main.decode(file: "pokemon.json")
         let pokemon: [Pokemon] = data.results
         

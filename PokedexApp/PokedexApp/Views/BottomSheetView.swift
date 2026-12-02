@@ -148,7 +148,7 @@ private struct SpritePreview: View {
             animationStart = Date()
             animation = sprite
         } catch {
-            // The still sprite is already visible while the animation loads.
+            // Keep the still sprite if the GIF request fails.
         }
     }
 }
