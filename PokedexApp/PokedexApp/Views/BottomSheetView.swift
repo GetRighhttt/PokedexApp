@@ -29,7 +29,7 @@ struct BottomSheetView: View {
                 if showsRetroSprite {
                     SpritePreview(pokemon: pokemon)
                 } else {
-                    artwork
+                    HomeArtwork(pokemon: pokemon)
                         .frame(width: 140, height: 140)
                         .background(.thinMaterial, in: Circle())
                         .accessibilityHidden(true)
@@ -50,7 +50,12 @@ struct BottomSheetView: View {
         .background(Color("GuidePaper").ignoresSafeArea())
     }
 
-    private var artwork: some View {
+}
+
+struct HomeArtwork: View {
+    let pokemon: Pokemon
+
+    var body: some View {
         let url = pokemon.number.flatMap {
             URL(string: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/\($0).png")
         }
@@ -68,8 +73,9 @@ struct BottomSheetView: View {
     }
 }
 
-private struct SpritePreview: View {
+struct SpritePreview: View {
     let pokemon: Pokemon
+    var showsArtworkFallback = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var animation: AnimatedSprite?
     @State private var animationStart = Date()
@@ -116,6 +122,8 @@ private struct SpritePreview: View {
                         .interpolation(.none)
                         .scaledToFit()
                 }
+            } else if showsArtworkFallback {
+                HomeArtwork(pokemon: pokemon)
             } else {
                 AsyncImage(url: stillURL) { phase in
                     switch phase {

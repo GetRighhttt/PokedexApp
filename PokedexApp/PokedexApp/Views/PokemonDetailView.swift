@@ -36,6 +36,11 @@ struct PokemonDetailView: View {
                 case .loaded(let details):
                     measurements(details)
                     movesLink(details.moves)
+                    NavigationLink {
+                        PokemonEvolutionView(pokemon: pokemon, details: details)
+                    } label: {
+                        detailLinkLabel("Evolution", icon: "point.topleft.down.to.point.bottomright.curvepath")
+                    }
                     if !details.stats.isEmpty {
                         baseStats(details.stats)
                     }
@@ -144,27 +149,33 @@ struct PokemonDetailView: View {
         NavigationLink {
             PokemonMovesView(pokemonName: pokemon.displayName, moves: moves)
         } label: {
-            HStack {
-                Label("Moves", systemImage: "list.bullet")
-                    .font(.headline)
-                Spacer()
-                Text(moves.count, format: .number)
+            detailLinkLabel("Moves", icon: "list.bullet", count: moves.count)
+                .accessibilityValue(Text(moves.count, format: .number))
+        }
+    }
+
+    private func detailLinkLabel(_ title: String, icon: String, count: Int? = nil) -> some View {
+        HStack {
+            Label(title, systemImage: icon)
+                .font(.headline)
+            Spacer()
+            if let count {
+                Text(count, format: .number)
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
             }
-            .frame(minHeight: 44)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 4)
-            .background(Color("GuidePanel"), in: RoundedRectangle(cornerRadius: 16))
-            .contentShape(RoundedRectangle(cornerRadius: 16))
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Moves")
-            .accessibilityValue(Text(moves.count, format: .number))
+            Image(systemName: "chevron.right")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
         }
+        .frame(minHeight: 44)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 4)
+        .background(Color("GuidePanel"), in: RoundedRectangle(cornerRadius: 16))
+        .contentShape(RoundedRectangle(cornerRadius: 16))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
     }
 
     private func baseStats(_ stats: [PokemonStats]) -> some View {

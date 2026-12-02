@@ -39,6 +39,7 @@ struct PokemonDetail: Codable {
     let stats: [PokemonStats]
     let types: [PokemonTypes]
     let moves: [PokemonMove]
+    let species: PokemonSpeciesReference
 }
 
 struct PokemonMove: Codable, Identifiable {
@@ -75,4 +76,75 @@ struct PokemonTypes: Codable {
 struct SpecificType: Codable {
     let name: String
     let url: String
+}
+
+struct PokemonSpeciesReference: Codable, Hashable {
+    let name: String
+    let url: String
+
+    var displayName: String {
+        name.replacingOccurrences(of: "-", with: " ").capitalized
+    }
+}
+
+struct PokemonSpecies: Decodable {
+    let evolutionChain: ChainReference?
+    let varieties: [Variety]
+
+    struct Variety: Decodable {
+        let isDefault: Bool
+        let pokemon: Pokemon
+    }
+
+    struct ChainReference: Decodable {
+        let url: String
+    }
+}
+
+struct EvolutionChain: Decodable {
+    let chain: Link
+
+    struct Link: Decodable {
+        let species: PokemonSpeciesReference
+        let evolvesTo: [Link]
+        let evolutionDetails: [Requirement]
+
+        var condition: String? {
+            let labels = Set(evolutionDetails.map(\.label))
+            if labels.count > 1 { return "Varies by game or form" }
+            return labels.first
+        }
+    }
+
+    struct Requirement: Decodable {
+        let minLevel: Int?
+        let item: PokemonSpeciesReference?
+        let trigger: PokemonSpeciesReference?
+        let knownMove: PokemonSpeciesReference?
+        let heldItem: PokemonSpeciesReference?
+
+        var label: String {
+            if let item { return item.displayName }
+            if let knownMove {
+                let level = minLevel.map { "Lv. \($0)" } ?? "Level up"
+                return "\(level) with \(knownMove.displayName)"
+            }
+            if trigger?.name == "trade", let heldItem { return "Trade holding \(heldItem.displayName)" }
+            if let minLevel { return "Lv. \(minLevel)" }
+            if trigger?.name == "trade" { return "Trade" }
+            return "Special condition"
+        }
+    }
+}
+
+struct EvolutionStage: Identifiable {
+    let species: PokemonSpeciesReference
+    let pokemon: Pokemon?
+    let stats: [PokemonStats]
+    let condition: String?
+    let children: [EvolutionStage]
+
+    var id: String { species.url }
+    var stages: [EvolutionStage] { [self] + children.flatMap(\.stages) }
+    var leafCount: Int { max(1, children.reduce(0) { $0 + $1.leafCount }) }
 }

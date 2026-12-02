@@ -1,6 +1,6 @@
 # Pokédex
 
-An illustrated Pokémon field guide for iOS, built with SwiftUI. Browse 550 entries, search by name or Pokédex number, and open an entry to see its types, stats, and moves. Bookmark favorites to keep them in the Saved tab.
+An illustrated Pokémon field guide for iOS, built with SwiftUI. Browse 550 entries, search by name or Pokédex number, and open an entry to see its types, stats, moves, and evolution family. Bookmark favorites to keep them in the Saved tab.
 
 ## Revisiting the app
 
@@ -13,6 +13,16 @@ I built this project to learn SwiftUI. The [original welcome screen](docs/screen
 Once the browsing flow was in place, I gave the catalogue the look of an illustrated field guide. I used a paper palette, contour lines, and a featured entry at the top. Search stays within reach as you browse.
 
 While adding numbers to the cards, I found that the first entry in the bundled list is Sandile, #551. The app used its position in the list and requested artwork and details for Pokémon #001. I switched those lookups to use the ID from each entry's PokéAPI URL.
+
+## Evolution families
+
+Open **Evolution** from a Pokémon’s detail page to see the whole family tree. The connections show the level, item, or other condition for each evolution. The chart below compares HP, Attack, Defense, and Speed on one scale.
+
+| Sandile’s evolution line | Applin’s branching evolutions |
+| :---: | :---: |
+| ![Sandile, Krokorok, and Krookodile with level requirements and comparable stats](docs/screenshots/evolution-sandile.png) | ![Applin branches into Flapple, Appletun, or Dipplin based on the item used](docs/screenshots/evolution-applin.png) |
+
+Tap a Pokémon in the tree to change the artwork and highlight its stats. If you’ve tapped **Play sprite**, switching stages plays the newly selected Pokémon’s sprite when available. [Krokorok sprite preview](docs/screenshots/evolution-sprite.png)
 
 ## Run locally
 

@@ -20,6 +20,7 @@
 		11067A4B292E93DD00C73E4B /* DataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11067A4A292E93DD00C73E4B /* DataManager.swift */; };
 		11067A4F292EA50600C73E4B /* PokemonDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11067A4E292EA50600C73E4B /* PokemonDetailView.swift */; };
 		B4D2D4DF30AC49B086F9F017 /* PokemonMovesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D2D4DF30AC49B086F9F018 /* PokemonMovesView.swift */; };
+		A2183049E8304699836F8C21 /* PokemonEvolutionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2183049E8304699836F8C22 /* PokemonEvolutionView.swift */; };
 		B4D2D4DF30AC49B086F9F019 /* SavedPokemonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D2D4DF30AC49B086F9F01A /* SavedPokemonView.swift */; };
 		11067A51292EA82700C73E4B /* PokemonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11067A50292EA82700C73E4B /* PokemonView.swift */; };
 		11067A53292EB6D700C73E4B /* BottomSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11067A52292EB6D700C73E4B /* BottomSheetView.swift */; };
@@ -40,6 +41,7 @@
 		11067A4A292E93DD00C73E4B /* DataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataManager.swift; sourceTree = "<group>"; };
 		11067A4E292EA50600C73E4B /* PokemonDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonDetailView.swift; sourceTree = "<group>"; };
 		B4D2D4DF30AC49B086F9F018 /* PokemonMovesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonMovesView.swift; sourceTree = "<group>"; };
+		A2183049E8304699836F8C22 /* PokemonEvolutionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonEvolutionView.swift; sourceTree = "<group>"; };
 		B4D2D4DF30AC49B086F9F01A /* SavedPokemonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedPokemonView.swift; sourceTree = "<group>"; };
 		11067A50292EA82700C73E4B /* PokemonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonView.swift; sourceTree = "<group>"; };
 		11067A52292EB6D700C73E4B /* BottomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomSheetView.swift; sourceTree = "<group>"; };
@@ -104,6 +106,7 @@
 				11067A3D292E7D8200C73E4B /* HomePage.swift */,
 				11067A4E292EA50600C73E4B /* PokemonDetailView.swift */,
 				B4D2D4DF30AC49B086F9F018 /* PokemonMovesView.swift */,
+				A2183049E8304699836F8C22 /* PokemonEvolutionView.swift */,
 				B4D2D4DF30AC49B086F9F01A /* SavedPokemonView.swift */,
 				11067A50292EA82700C73E4B /* PokemonView.swift */,
 				11067A52292EB6D700C73E4B /* BottomSheetView.swift */,
@@ -218,6 +221,7 @@
 				11067A4B292E93DD00C73E4B /* DataManager.swift in Sources */,
 				11067A4F292EA50600C73E4B /* PokemonDetailView.swift in Sources */,
 				B4D2D4DF30AC49B086F9F017 /* PokemonMovesView.swift in Sources */,
+				A2183049E8304699836F8C21 /* PokemonEvolutionView.swift in Sources */,
 				B4D2D4DF30AC49B086F9F019 /* SavedPokemonView.swift in Sources */,
 				11067A46292E8F0500C73E4B /* PokemonModel.swift in Sources */,
 				11067A3C292E72F700C73E4B /* Splash.swift in Sources */,

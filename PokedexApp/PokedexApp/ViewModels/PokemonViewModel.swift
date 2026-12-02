@@ -54,4 +54,8 @@ final class ViewModel: ObservableObject {
     func getDetails(pokemon: Pokemon) async throws -> PokemonDetail {
         try await pokemonManager.getDetailedPokemon(pokemon: pokemon)
     }
+    func getEvolutionFamily(pokemon: Pokemon, details: PokemonDetail) async throws -> EvolutionStage {
+        try await pokemonManager.getEvolutionFamily(pokemon: pokemon, details: details)
+    }
+
 }
