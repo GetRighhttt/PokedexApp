@@ -69,6 +69,9 @@ struct PokemonDetailView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Color("GuidePaper"))
+        .navigationTitle(pokemon.displayName)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
         .task(id: loadAttempt) { await loadDetails() }
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {

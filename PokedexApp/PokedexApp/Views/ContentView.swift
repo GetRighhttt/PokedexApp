@@ -16,7 +16,7 @@ struct ContentView: View {
 
             NavigationStack {
                 SavedPokemonView()
-                    .navigationDestination(for: Pokemon.self, destination: pokemonDetail)
+                    .navigationDestination(for: Pokemon.self, destination: PokemonDetailView.init)
             }
             .tabItem { Label("Saved", systemImage: "bookmark") }
         }
@@ -76,15 +76,8 @@ struct ContentView: View {
                 catalogueHeader
             }
             .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(for: Pokemon.self, destination: pokemonDetail)
+            .navigationDestination(for: Pokemon.self, destination: PokemonDetailView.init)
         }
-    }
-
-    private func pokemonDetail(_ pokemon: Pokemon) -> some View {
-        PokemonDetailView(pokemon: pokemon)
-            .navigationTitle(pokemon.displayName)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar(.visible, for: .navigationBar)
     }
 
     private var catalogueHeader: some View {

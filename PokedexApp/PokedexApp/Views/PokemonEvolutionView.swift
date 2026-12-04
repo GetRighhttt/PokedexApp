@@ -98,28 +98,18 @@ struct PokemonEvolutionView: View {
 
     private func preview(_ stage: EvolutionStage) -> some View {
         VStack(spacing: 6) {
-            Group {
-                if let pokemon = stage.pokemon {
-                    if playsSprite && !reduceMotion {
-                        SpritePreview(pokemon: pokemon, showsArtworkFallback: true)
-                            .id(pokemon.id)
-                    } else {
-                        HomeArtwork(pokemon: pokemon)
-                            .frame(width: 140, height: 140)
-                            .accessibilityHidden(true)
-                    }
-                } else {
-                    Image(systemName: "photo")
-                        .font(.title)
-                        .foregroundStyle(.secondary)
-                        .frame(height: 140)
-                        .accessibilityLabel("Artwork unavailable")
+            if let entry = stage.pokemon, stage.id != details.species.url {
+                NavigationLink {
+                    PokemonDetailView(pokemon: entry)
+                } label: {
+                    previewContent(stage, opensDetails: true)
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel("View \(entry.displayName) details")
+            } else {
+                previewContent(stage)
             }
-
-            Text(stage.pokemon?.displayName ?? stage.species.displayName)
-                .font(.system(.title2, design: .serif, weight: .bold))
-                .accessibilityAddTraits(.isHeader)
 
             if stage.pokemon != nil && !reduceMotion {
                 Button {
@@ -138,6 +128,39 @@ struct PokemonEvolutionView: View {
             SpecimenPlate(number: stage.pokemon?.number)
                 .clipShape(RoundedRectangle(cornerRadius: 18))
         }
+    }
+
+    private func previewContent(_ stage: EvolutionStage, opensDetails: Bool = false) -> some View {
+        VStack(spacing: 6) {
+            if let pokemon = stage.pokemon {
+                if playsSprite && !reduceMotion {
+                    SpritePreview(pokemon: pokemon, showsArtworkFallback: true)
+                        .id(pokemon.id)
+                } else {
+                    HomeArtwork(pokemon: pokemon)
+                        .frame(width: 140, height: 140)
+                        .accessibilityHidden(true)
+                }
+            } else {
+                Image(systemName: "photo")
+                    .font(.title)
+                    .foregroundStyle(.secondary)
+                    .frame(height: 140)
+                    .accessibilityLabel("Artwork unavailable")
+            }
+
+            HStack {
+                Text(stage.pokemon?.displayName ?? stage.species.displayName)
+                    .font(.system(.title2, design: .serif, weight: .bold))
+                    .accessibilityAddTraits(.isHeader)
+                if opensDetails {
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .accessibilityHidden(true)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     @MainActor

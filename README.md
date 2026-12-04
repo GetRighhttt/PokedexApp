@@ -22,7 +22,7 @@ Open **Evolution** from a Pokémon’s detail page to see the whole family tree.
 | :---: | :---: |
 | <img src="docs/screenshots/evolution-sandile.png" width="280" alt="Sandile, Krokorok, and Krookodile with level requirements and comparable stats"> | <img src="docs/screenshots/evolution-applin.png" width="280" alt="Applin branches into Flapple, Appletun, or Dipplin based on the item used"> |
 
-Tap a Pokémon in the tree to change the artwork and highlight its stats. If you’ve tapped **Play sprite**, switching stages plays the newly selected Pokémon’s sprite when available. [Krokorok sprite preview](docs/screenshots/evolution-sprite.png)
+Tap a Pokémon in the tree to change the artwork and highlight its stats. Tap the selected Pokémon’s artwork or name to open its detail page when it’s a different entry. If you’ve tapped **Play sprite**, switching stages plays the newly selected Pokémon’s sprite when available. [Krokorok sprite preview](docs/screenshots/evolution-sprite.png)
 
 ## Moves and cries
 
