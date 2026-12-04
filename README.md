@@ -1,6 +1,6 @@
 # Pokédex
 
-An illustrated Pokémon field guide for iOS, built with SwiftUI. Browse 550 entries, search by name or Pokédex number, and open an entry to see its types, stats, moves, and evolution family. Bookmark favorites to keep them in the Saved tab.
+An illustrated Pokémon field guide for iOS, built with SwiftUI. Browse 550 bundled entries, search by name or Pokédex number, and open an entry to see its types, stats, moves, and evolution family. Bookmark favorites to keep them in the Saved tab.
 
 ## Revisiting the app
 
@@ -38,7 +38,11 @@ Open **Where to catch** from a Pokémon’s detail page and pick a game version.
 
 ## Run locally
 
-Open `PokedexApp/PokedexApp.xcodeproj` in Xcode and run the `PokedexApp` scheme on an iPhone simulator. The app bundles the catalogue and fetches artwork and details over the network.
+Open `PokedexApp/PokedexApp.xcodeproj` in Xcode and run the `PokedexApp` scheme on an iPhone or iPad simulator running iOS 16.1 or later. The bundled list starts at Sandile (#551) and also contains alternate forms; it is not a complete National Pokédex. The app fetches artwork and details from PokéAPI over the network. No API key is needed. Saved Pokémon IDs are stored locally in UserDefaults.
+
+## Architecture
+
+The SwiftUI screens share an observable `ViewModel` for catalogue search, bookmarks, and detail requests. `PokemonManager` reads the bundled JSON and fetches details, moves, encounters, and evolution families. Models decode the API responses and group encounter records by game.
 
 ## Original demos
 
