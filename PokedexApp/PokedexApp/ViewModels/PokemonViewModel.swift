@@ -9,6 +9,9 @@ import Foundation
 import SwiftUI
 
 /// Loads the catalogue, filters it by name or number, and stores bookmark IDs in UserDefaults.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-23
 final class ViewModel: ObservableObject {
     private let pokemonManager = PokemonManager()
     private let defaults: UserDefaults

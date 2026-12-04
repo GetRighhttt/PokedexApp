@@ -1,6 +1,9 @@
 import Foundation
 
 /// Decodes locations and version-specific encounter details from PokéAPI.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-12-02
 struct PokemonEncounterArea: Decodable {
     let locationArea: PokemonSpeciesReference
     let versionDetails: [VersionDetails]

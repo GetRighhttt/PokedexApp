@@ -1,6 +1,9 @@
 import SwiftUI
 
 /// Lists a Pokémon's moves and loads the selected move's details for the sheet.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-12-02
 struct PokemonMovesView: View {
     let pokemonName: String
     @State private var selectedMove: PokemonMove?

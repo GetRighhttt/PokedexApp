@@ -8,6 +8,9 @@
 import SwiftUI
 
 /// Hosts the original welcome screen and its link into the field guide.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-23
 struct HomePageView: View {
     
     @State var isActive = false

@@ -1,6 +1,9 @@
 import SwiftUI
 
 /// Lets users select a stage in the evolution tree, compare stats, and open that stage's detail page.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-12-02
 struct PokemonEvolutionView: View {
     @EnvironmentObject private var viewModel: ViewModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

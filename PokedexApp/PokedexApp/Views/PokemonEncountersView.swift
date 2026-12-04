@@ -1,6 +1,9 @@
 import SwiftUI
 
 /// Loads reported catch locations and filters them by the selected game.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-12-02
 struct PokemonEncountersView: View {
     @EnvironmentObject private var viewModel: ViewModel
 

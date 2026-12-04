@@ -8,6 +8,9 @@
 import SwiftUI
 
 /// Presents the featured Pokémon at the top of the catalogue.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-23
 struct CatalogueCover: View {
     let pokemon: Pokemon
     @Environment(\.dynamicTypeSize) private var typeSize

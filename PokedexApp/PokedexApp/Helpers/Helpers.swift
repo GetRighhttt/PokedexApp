@@ -8,6 +8,9 @@
 import Foundation
 
 /// Decodes the bundled catalogue and supports callback-based downloads for older call sites.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-23
 extension Bundle {
     /// Requires valid JSON in the app bundle and traps if the resource is missing or invalid.
     func decode<T:Decodable>(file: String) -> T {

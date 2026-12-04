@@ -8,6 +8,9 @@
 import Foundation
 
 /// Decodes the results wrapper used by the bundled catalogue.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-23
 struct PokemonPage : Codable {
     
     let count: Int

@@ -1,6 +1,9 @@
 import SwiftUI
 
 /// Keeps the catalogue and saved entries in separate navigation stacks.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-23
 struct ContentView: View {
     @StateObject private var viewModel = ViewModel()
     @FocusState private var isSearchFocused: Bool

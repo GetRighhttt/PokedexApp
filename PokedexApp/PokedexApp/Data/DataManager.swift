@@ -8,6 +8,9 @@
 import Foundation
 
 /// Loads the bundled Pokédex and fetches detail, move, encounter, and evolution data from PokéAPI.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-23
 class PokemonManager: ObservableObject {
     
     func getPokemon() -> [Pokemon] {
