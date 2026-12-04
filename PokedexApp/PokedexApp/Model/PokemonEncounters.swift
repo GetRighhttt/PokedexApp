@@ -1,5 +1,6 @@
 import Foundation
 
+/// Decodes locations and version-specific encounter details from PokéAPI.
 struct PokemonEncounterArea: Decodable {
     let locationArea: PokemonSpeciesReference
     let versionDetails: [VersionDetails]
@@ -18,6 +19,7 @@ struct PokemonEncounterArea: Decodable {
     }
 }
 
+/// Groups encounter locations by game version for the version picker.
 struct EncounterGame: Identifiable {
     let version: PokemonSpeciesReference
     var locations: [Location]

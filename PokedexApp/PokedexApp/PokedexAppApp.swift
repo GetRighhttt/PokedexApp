@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Starts the field guide with its launch screen.
 @main
 struct PokedexAppApp: App {
     var body: some Scene {

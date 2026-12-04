@@ -8,6 +8,7 @@
 import ImageIO
 import SwiftUI
 
+/// Shows the selected Pokémon's artwork with an option to preview its retro sprite.
 struct BottomSheetView: View {
     let pokemon: Pokemon
     @State private var showsRetroSprite = false
@@ -73,6 +74,7 @@ struct HomeArtwork: View {
     }
 }
 
+/// Plays frames using the source image's timing and can fall back to the main artwork.
 struct SpritePreview: View {
     let pokemon: Pokemon
     var showsArtworkFallback = false

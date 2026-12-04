@@ -1,6 +1,7 @@
 import SwiftUI
 import WebKit
 
+/// Adds tap-to-play cry audio to the artwork on supported iOS versions.
 struct PokemonCryArtwork<Artwork: View>: View {
     let url: URL
     let pokemonName: String

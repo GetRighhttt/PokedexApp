@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Presents the featured Pokémon at the top of the catalogue.
 struct CatalogueCover: View {
     let pokemon: Pokemon
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -133,6 +134,7 @@ struct ContourLines: View {
     }
 }
 
+/// Loads catalogue artwork for a Pokémon and displays a placeholder when needed.
 struct PokemonArtwork: View {
     let pokemon: Pokemon
 

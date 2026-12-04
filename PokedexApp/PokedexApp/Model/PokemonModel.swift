@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// Decodes the results wrapper used by the bundled catalogue.
 struct PokemonPage : Codable {
     
     let count: Int
@@ -14,6 +15,7 @@ struct PokemonPage : Codable {
     let results: [Pokemon]
 }
 
+/// Identifies an entry by its PokéAPI URL so catalogue order can differ from Pokédex number.
 struct Pokemon: Codable, Identifiable, Hashable {
     let name: String
     let url: String
@@ -32,6 +34,7 @@ struct Pokemon: Codable, Identifiable, Hashable {
                                        url: "https://pokeapi.co/api/v2/pokemon/4/")
 }
 
+/// Decodes the types, stats, moves, and species reference for a single Pokémon.
 struct PokemonDetail: Codable {
     let id: Int
     let height: Int
@@ -145,6 +148,7 @@ struct EvolutionChain: Decodable {
     }
 }
 
+/// Holds a resolved evolution tree node that can still display its species when detail data is unavailable.
 struct EvolutionStage: Identifiable {
     let species: PokemonSpeciesReference
     let pokemon: Pokemon?
@@ -157,6 +161,7 @@ struct EvolutionStage: Identifiable {
     var leafCount: Int { max(1, children.reduce(0) { $0 + $1.leafCount }) }
 }
 
+/// Decodes the move statistics and flavor text shown on the move sheet.
 struct MoveDetail: Decodable {
     let type: PokemonSpeciesReference
     let damageClass: PokemonSpeciesReference

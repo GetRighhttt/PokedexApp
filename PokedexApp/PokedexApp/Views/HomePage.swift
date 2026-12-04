@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Hosts the original welcome screen and its link into the field guide.
 struct HomePageView: View {
     
     @State var isActive = false

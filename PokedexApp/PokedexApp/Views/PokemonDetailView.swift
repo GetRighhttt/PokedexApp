@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Loads an entry's stats and connects it to moves, evolution, and catch locations.
 struct PokemonDetailView: View {
     @EnvironmentObject private var viewModel: ViewModel
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize

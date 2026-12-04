@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// Loads the bundled Pokédex and fetches detail, move, encounter, and evolution data from PokéAPI.
 class PokemonManager: ObservableObject {
     
     func getPokemon() -> [Pokemon] {
@@ -42,6 +43,7 @@ class PokemonManager: ObservableObject {
         return try await resolve(chain.chain, currentPokemon: pokemon, currentDetails: details)
     }
 
+    /// Resolves the evolution branches concurrently and restores the API order before displaying them.
     private func resolve(_ link: EvolutionChain.Link, currentPokemon: Pokemon,
                          currentDetails: PokemonDetail) async throws -> EvolutionStage {
         let pokemon: Pokemon?

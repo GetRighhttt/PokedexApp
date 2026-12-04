@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Runs the launch animation before opening the catalogue and respects Reduce Motion.
 struct Splash: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isShowingSplash = true

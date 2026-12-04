@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Shows bookmarks from the shared catalogue and links them to the same detail screens.
 struct SavedPokemonView: View {
     @EnvironmentObject private var viewModel: ViewModel
 

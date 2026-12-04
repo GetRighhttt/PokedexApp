@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Loads reported catch locations and filters them by the selected game.
 struct PokemonEncountersView: View {
     @EnvironmentObject private var viewModel: ViewModel
 
