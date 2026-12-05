@@ -1,50 +1,48 @@
-# Pokédex
+# Pokédex for iOS
 
-An illustrated Pokémon field guide for iOS, built with SwiftUI. Browse 550 bundled entries, search by name or Pokédex number, and open an entry to see its types, stats, moves, and evolution family. Bookmark favorites to keep them in the Saved tab.
+An illustrated Pokémon field guide built with SwiftUI. Search by name or Pokédex number, explore evolution families, compare stats, and bookmark favorites.
 
-## Revisiting the app
+I built this app to learn SwiftUI and later returned to turn it into a searchable reference. The current catalogue uses a paper palette, contour lines, and a featured entry at the top.
 
-I built this project to learn SwiftUI. The [original welcome screen](docs/screenshots/before.png) gave me a place to try animation and navigation. When I came back to the app, I wanted it to work as a quick reference, so I made the searchable catalogue the first screen.
+## Screenshots and demos
 
-| Before the redesign | After the redesign |
-| :---: | :---: |
-| <img src="docs/screenshots/catalogue-before.png" width="280" alt="Previous searchable catalogue with mint cards"> | <img src="docs/screenshots/catalogue.png" width="280" alt="Field guide catalogue with a featured Sandile entry and topographic cards"> |
+| Catalogue | Evolution family | Move details |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/catalogue.png" width="250" alt="Field guide catalogue with a featured Sandile and searchable Pokémon cards"> | <img src="docs/screenshots/evolution-applin.png" width="250" alt="Applin's branching evolution tree with Dipplin selected"> | <img src="docs/screenshots/move-bite.png" width="250" alt="Bite move sheet with power, accuracy, and PP"> |
 
-Once the browsing flow was in place, I gave the catalogue the look of an illustrated field guide. I used a paper palette, contour lines, and a featured entry at the top. Search stays within reach as you browse.
+More views: [Sandile's evolution line](docs/screenshots/evolution-sandile.png), [sprite playback](docs/screenshots/evolution-sprite.png), and [encounter locations](docs/screenshots/encounters-sandile.png).
 
-While adding numbers to the cards, I found that the first entry in the bundled list is Sandile, #551. The app used its position in the list and requested artwork and details for Pokémon #001. I switched those lookups to use the ID from each entry's PokéAPI URL.
+The [original welcome screen](docs/screenshots/before.png), [previous catalogue](docs/screenshots/catalogue-before.png), and original demos ([1](https://user-images.githubusercontent.com/105057858/203657856-8a356e44-cd3c-4654-86ee-ae23636383d0.MOV), [2](https://user-images.githubusercontent.com/105057858/203658153-6e527991-d7ea-4f18-8be9-d15e3592f0d1.MOV)) document the earlier learning version.
 
-## Evolution families
+## Features
 
-Open **Evolution** from a Pokémon’s detail page to see the whole family tree. The connections show the level, item, or other condition for each evolution. The chart below compares HP, Attack, Defense, and Speed on one scale.
+- Browse 550 bundled entries, search by name or number, and keep bookmarks in the Saved tab.
+- View types, base stats, and moves. Open a move sheet for its category, power, accuracy, PP, and description.
+- Explore linear and branching evolution families with level, item, and other conditions. Select stages to compare HP, Attack, Defense, and Speed on a shared scale.
+- Play a selected stage's sprite when available and open its detail page from the evolution view.
+- Choose a game version to see recorded encounter locations, methods, levels, conditions, and rates where PokéAPI supplies them.
+- Tap detail artwork to play a Pokémon's cry when available on iOS 18.4 or later.
 
-| Sandile’s evolution line | Applin’s branching evolutions |
-| :---: | :---: |
-| <img src="docs/screenshots/evolution-sandile.png" width="280" alt="Sandile, Krokorok, and Krookodile with level requirements and comparable stats"> | <img src="docs/screenshots/evolution-applin.png" width="280" alt="Applin branches into Flapple, Appletun, or Dipplin based on the item used"> |
+The bundled list begins at Sandile (#551) and includes alternate forms. It is not a complete National Pokédex. Artwork and detail data load over the network.
 
-Tap a Pokémon in the tree to change the artwork and highlight its stats. Tap the selected Pokémon’s artwork or name to open its detail page when it’s a different entry. If you’ve tapped **Play sprite**, switching stages plays the newly selected Pokémon’s sprite when available. [Krokorok sprite preview](docs/screenshots/evolution-sprite.png)
+## Architecture and technology
 
-## Moves and cries
+SwiftUI screens share an observable `ViewModel` for catalogue search, bookmarks, and detail requests. `PokemonManager` loads bundled JSON and fetches Pokémon, moves, encounters, and evolution data using URLSession, async/await, and Codable models. Bookmark IDs are stored locally in UserDefaults.
 
-Tap a move in the **Moves** list to see its type, category, power, accuracy, PP, and description in a sheet. On iOS 18.4 or later, tap a Pokémon’s artwork on its detail page to play its cry when one is available.
+Evolution branches resolve concurrently with Swift task groups, then return to the API's display order. Pokémon identity comes from each entry's PokéAPI URL. This fixes an earlier bug where the first bundled entry, Sandile, requested #001 artwork and details because lookups used its list position.
 
-<img src="docs/screenshots/move-bite.png" width="280" alt="Bite’s move details, including power, accuracy, and PP">
-
-## Where to catch
-
-Open **Where to catch** from a Pokémon’s detail page and pick a game version. The location cards show recorded encounter methods, levels, conditions, and rates where available. The game picker lists versions that have encounter data in PokéAPI.
-
-<img src="docs/screenshots/encounters-sandile.png" width="280" alt="Recorded locations for Sandile in Pokémon Black">
+| Location | Responsibility |
+| --- | --- |
+| `PokedexApp/PokedexApp/Views/` | Catalogue, details, evolution, moves, encounters, and saved screens |
+| `PokedexApp/PokedexApp/ViewModels/` | Search, bookmarks, and detail request entry points |
+| `PokedexApp/PokedexApp/Data/` | Bundled catalogue and API loading |
+| `PokedexApp/PokedexApp/Model/` | API models and encounter grouping |
 
 ## Run locally
 
-Open `PokedexApp/PokedexApp.xcodeproj` in Xcode and run the `PokedexApp` scheme on an iPhone or iPad simulator running iOS 16.1 or later. The bundled list starts at Sandile (#551) and also contains alternate forms; it is not a complete National Pokédex. The app fetches artwork and details from PokéAPI over the network. No API key is needed. Saved Pokémon IDs are stored locally in UserDefaults.
+1. Clone `https://github.com/GetRighhttt/PokedexApp.git`.
+2. Open `PokedexApp/PokedexApp.xcodeproj` in Xcode.
+3. Select the `PokedexApp` scheme and an iPhone or iPad simulator running iOS 16.1 or later.
+4. Run the app. Set your development team in Signing & Capabilities if using a physical device.
 
-## Architecture
-
-The SwiftUI screens share an observable `ViewModel` for catalogue search, bookmarks, and detail requests. `PokemonManager` reads the bundled JSON and fetches details, moves, encounters, and evolution families. Models decode the API responses and group encounter records by game.
-
-## Original demos
-
-- [Demo 1](https://user-images.githubusercontent.com/105057858/203657856-8a356e44-cd3c-4654-86ee-ae23636383d0.MOV)
-- [Demo 2](https://user-images.githubusercontent.com/105057858/203658153-6e527991-d7ea-4f18-8be9-d15e3592f0d1.MOV)
+No API key is required. Internet access is needed for artwork, details, moves, evolution families, encounters, and audio. The bundled catalogue and bookmark IDs are local; saving an entry does not download its remote content.
