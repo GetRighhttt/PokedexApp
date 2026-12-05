@@ -10,7 +10,13 @@ I built this app to learn SwiftUI and later returned to turn it into a searchabl
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/catalogue.png" width="250" alt="Field guide catalogue with a featured Sandile and searchable Pokémon cards"> | <img src="docs/screenshots/evolution-applin.png" width="250" alt="Applin's branching evolution tree with Dipplin selected"> | <img src="docs/screenshots/move-bite.png" width="250" alt="Bite move sheet with power, accuracy, and PP"> |
 
-More views: [Sandile's evolution line](docs/screenshots/evolution-sandile.png), [sprite playback](docs/screenshots/evolution-sprite.png), and [encounter locations](docs/screenshots/encounters-sandile.png).
+### Evolution and encounters
+
+| Evolution comparison | Encounters |
+| :---: | :---: |
+| <img src="docs/screenshots/evolution-sandile.png" width="250" alt="Sandile’s evolution family with its stages and stat comparison"> | <img src="docs/screenshots/encounters-sandile.png" width="250" alt="Sandile’s encounter locations in Pokémon Black"> |
+
+See [sprite playback](docs/screenshots/evolution-sprite.png) for an evolution stage.
 
 The [original welcome screen](docs/screenshots/before.png), [previous catalogue](docs/screenshots/catalogue-before.png), and original demos ([1](https://user-images.githubusercontent.com/105057858/203657856-8a356e44-cd3c-4654-86ee-ae23636383d0.MOV), [2](https://user-images.githubusercontent.com/105057858/203658153-6e527991-d7ea-4f18-8be9-d15e3592f0d1.MOV)) document the earlier learning version.
 
@@ -23,7 +29,7 @@ The [original welcome screen](docs/screenshots/before.png), [previous catalogue]
 - Choose a game version to see recorded encounter locations, methods, levels, conditions, and rates where PokéAPI supplies them.
 - Tap detail artwork to play a Pokémon's cry when available on iOS 18.4 or later.
 
-The bundled list begins at Sandile (#551) and includes alternate forms. It is not a complete National Pokédex. Artwork and detail data load over the network.
+The bundled catalogue covers a subset of the National Pokédex, starting with Sandile (#551) and including alternate forms. Artwork and detail data load over the network.
 
 ## Architecture and technology
 
