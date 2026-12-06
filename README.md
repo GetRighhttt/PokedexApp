@@ -1,5 +1,7 @@
 # Pokédex for iOS
 
+![Pokédex field guide lettering beside a magnifying glass and a terrain map](docs/readme-header.jpg)
+
 An illustrated Pokémon field guide built with SwiftUI. Search by name or Pokédex number, explore evolution families, compare stats, and bookmark favorites.
 
 I built this app to learn SwiftUI and later returned to turn it into a searchable reference. The current catalogue uses a paper palette, contour lines, and a featured entry at the top.
