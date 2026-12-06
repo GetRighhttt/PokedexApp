@@ -6,7 +6,7 @@ import WebKit
 /// - Author: Stefan Bayne
 /// - Since: 2026-12-02
 struct PokemonCryArtwork<Artwork: View>: View {
-    let url: URL
+    let url: URL?
     let pokemonName: String
     @ViewBuilder let artwork: Artwork
 
@@ -15,25 +15,28 @@ struct PokemonCryArtwork<Artwork: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Button {
-                didFail = false
-                playbackID = playbackID == nil ? UUID() : nil
-            } label: {
-                artwork
-                    .contentShape(Rectangle())
-                    .overlay(alignment: .bottomTrailing) {
-                        Image(systemName: playbackID == nil ? "speaker.wave.2" : "stop.fill")
-                            .font(.body.weight(.semibold))
-                            .frame(width: 44, height: 44)
-                            .background(.regularMaterial, in: Circle())
-                            .padding(12)
+            artwork
+                .overlay(alignment: .bottomTrailing) {
+                    if url != nil {
+                        Button {
+                            didFail = false
+                            playbackID = playbackID == nil ? UUID() : nil
+                        } label: {
+                            Image(systemName: playbackID == nil ? "speaker.wave.2" : "stop.fill")
+                                .font(.body.weight(.semibold))
+                                .frame(width: 44, height: 44)
+                                .background(.regularMaterial, in: Circle())
+                                .padding(12)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(playbackID == nil ? "Play \(pokemonName)’s cry" : "Stop cry")
+                        .accessibilityIdentifier("pokemon-cry")
                     }
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(playbackID == nil ? "Play \(pokemonName)’s cry" : "Stop cry")
-            .accessibilityIdentifier("pokemon-cry")
+                }
 
-            if didFail {
+            if url != nil && didFail {
                 Text("The cry couldn’t play. Tap the artwork to try again.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -41,7 +44,7 @@ struct PokemonCryArtwork<Artwork: View>: View {
             }
         }
         .overlay(alignment: .bottomLeading) {
-            if let playbackID {
+            if let url, let playbackID {
                 CryAudioView(url: url) { failed in
                     guard self.playbackID == playbackID else { return }
                     self.playbackID = nil
@@ -53,6 +56,10 @@ struct PokemonCryArtwork<Artwork: View>: View {
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
             }
+        }
+        .onChange(of: url) { _ in
+            playbackID = nil
+            didFail = false
         }
         .onDisappear { playbackID = nil }
     }

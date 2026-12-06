@@ -101,11 +101,8 @@ struct PokemonDetailView: View {
 
     @ViewBuilder
     private var artworkWithCry: some View {
-        if #available(iOS 18.4, *),
-           case .loaded(let details) = state,
-           let url = details.cries?.playbackURL,
-           url.scheme == "https" {
-            PokemonCryArtwork(url: url, pokemonName: pokemon.displayName) {
+        if #available(iOS 18.4, *) {
+            PokemonCryArtwork(url: cryURL, pokemonName: pokemon.displayName) {
                 artwork
             }
         } else {
@@ -113,12 +110,18 @@ struct PokemonDetailView: View {
         }
     }
 
+    private var cryURL: URL? {
+        guard case .loaded(let details) = state,
+              let url = details.cries?.playbackURL,
+              url.scheme == "https" else { return nil }
+        return url
+    }
+
     private var artwork: some View {
         ZStack(alignment: .topLeading) {
             SpecimenPlate(number: pokemon.number)
-                .clipShape(RoundedRectangle(cornerRadius: 20))
 
-            PokemonArtwork(pokemon: pokemon)
+            PokemonArtwork(pokemon: pokemon, animatesLanding: true)
                 .frame(width: 180, height: 180)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityHidden(true)
@@ -132,6 +135,7 @@ struct PokemonDetailView: View {
             }
         }
         .frame(height: 220)
+        .clipShape(RoundedRectangle(cornerRadius: 20))
     }
 
     private func measurements(_ details: PokemonDetail) -> some View {
