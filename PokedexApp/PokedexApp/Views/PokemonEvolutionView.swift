@@ -1,3 +1,10 @@
+//
+//  PokemonEvolutionView.swift
+//  PokedexApp
+//
+//  Created by Stefan Bayne on 12/2/26.
+//
+
 import SwiftUI
 
 /// Lets users select a stage in the evolution tree, compare stats, and open that stage's detail page.

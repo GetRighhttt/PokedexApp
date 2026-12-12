@@ -1,3 +1,10 @@
+//
+//  SavedPokemonView.swift
+//  PokedexApp
+//
+//  Created by Stefan Bayne on 12/2/26.
+//
+
 import SwiftUI
 
 /// Shows bookmarks from the shared catalogue and links them to the same detail screens.

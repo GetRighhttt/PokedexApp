@@ -1,3 +1,10 @@
+//
+//  PokemonEncountersView.swift
+//  PokedexApp
+//
+//  Created by Stefan Bayne on 12/2/26.
+//
+
 import SwiftUI
 
 /// Loads reported catch locations and filters them by the selected game.

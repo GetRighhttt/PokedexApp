@@ -1,3 +1,10 @@
+//
+//  PokemonEncounters.swift
+//  PokedexApp
+//
+//  Created by Stefan Bayne on 12/2/26.
+//
+
 import Foundation
 
 /// Decodes locations and version-specific encounter details from PokéAPI.

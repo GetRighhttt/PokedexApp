@@ -1,3 +1,10 @@
+//
+//  ContentView.swift
+//  PokedexApp
+//
+//  Created by Stefan Bayne on 11/23/22.
+//
+
 import SwiftUI
 
 /// Keeps the catalogue and saved entries in separate navigation stacks.

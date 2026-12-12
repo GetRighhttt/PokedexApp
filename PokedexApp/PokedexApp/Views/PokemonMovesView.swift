@@ -1,3 +1,10 @@
+//
+//  PokemonMovesView.swift
+//  PokedexApp
+//
+//  Created by Stefan Bayne on 12/2/26.
+//
+
 import SwiftUI
 
 /// Lists a Pokémon's moves and loads the selected move's details for the sheet.
