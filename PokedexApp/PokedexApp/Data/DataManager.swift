@@ -49,13 +49,28 @@ class PokemonManager: ObservableObject {
     /// Resolves the evolution branches concurrently and restores the API order before displaying them.
     private func resolve(_ link: EvolutionChain.Link, currentPokemon: Pokemon,
                          currentDetails: PokemonDetail) async throws -> EvolutionStage {
+        let details = await evolutionDetails(
+            for: link.species, currentPokemon: currentPokemon, currentDetails: currentDetails
+        )
+        try Task.checkCancellation()
+        let children = try await resolveChildren(
+            link.evolvesTo, currentPokemon: currentPokemon, currentDetails: currentDetails
+        )
+        return EvolutionStage(species: link.species, pokemon: details.pokemon, stats: details.stats,
+                              condition: link.condition, children: children)
+    }
+
+    /// Uses the selected Pokémon's loaded details and tolerates unavailable details for other stages.
+    private func evolutionDetails(
+        for speciesReference: PokemonSpeciesReference, currentPokemon: Pokemon, currentDetails: PokemonDetail
+    ) async -> (pokemon: Pokemon?, stats: [PokemonStats]) {
         let pokemon: Pokemon?
         let stats: [PokemonStats]
-        if link.species.url == currentDetails.species.url {
+        if speciesReference.url == currentDetails.species.url {
             pokemon = currentPokemon
             stats = currentDetails.stats
         } else {
-            let species: PokemonSpecies? = try? await fetch(link.species.url, convertKeys: true)
+            let species: PokemonSpecies? = try? await fetch(speciesReference.url, convertKeys: true)
             pokemon = species?.varieties.first(where: \.isDefault)?.pokemon
             if let pokemon {
                 stats = (try? await getDetailedPokemon(pokemon: pokemon))?.stats ?? []
@@ -63,10 +78,15 @@ class PokemonManager: ObservableObject {
                 stats = []
             }
         }
-        try Task.checkCancellation()
+        return (pokemon, stats)
+    }
 
-        let children = try await withThrowingTaskGroup(of: (Int, EvolutionStage).self) { group in
-            for (index, child) in link.evolvesTo.enumerated() {
+    /// Runs sibling branches concurrently and restores their source order after completion.
+    private func resolveChildren(
+        _ links: [EvolutionChain.Link], currentPokemon: Pokemon, currentDetails: PokemonDetail
+    ) async throws -> [EvolutionStage] {
+        try await withThrowingTaskGroup(of: (Int, EvolutionStage).self) { group in
+            for (index, child) in links.enumerated() {
                 group.addTask {
                     let stage = try await self.resolve(child, currentPokemon: currentPokemon,
                                                        currentDetails: currentDetails)
@@ -78,8 +98,6 @@ class PokemonManager: ObservableObject {
             for try await child in group { ordered.append(child) }
             return ordered.sorted { $0.0 < $1.0 }.map(\.1)
         }
-        return EvolutionStage(species: link.species, pokemon: pokemon, stats: stats,
-                              condition: link.condition, children: children)
     }
 
     private func fetch<T: Decodable>(_ address: String, convertKeys: Bool = false) async throws -> T {
