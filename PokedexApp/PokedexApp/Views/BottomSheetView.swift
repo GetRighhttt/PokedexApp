@@ -121,7 +121,7 @@ struct SpritePreview: View {
     private var sprite: some View {
         Group {
             if let animation, !reduceMotion {
-                TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { context in
+                TimelineView(.retroSpriteFrames) { context in
                     Image(decorative: animation.frame(at: context.date.timeIntervalSince(animationStart)), scale: 1)
                         .resizable()
                         .interpolation(.none)

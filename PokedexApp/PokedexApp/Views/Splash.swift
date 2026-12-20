@@ -24,7 +24,7 @@ struct Splash: View {
 
             if isShowingSplash {
                 launchScreen
-                    .transition(reduceMotion ? .identity : .opacity)
+                    .transition(.catalogueSplash(reduceMotion: reduceMotion))
                     .zIndex(1)
                     .task { await playSplash() }
             }
@@ -90,18 +90,18 @@ struct Splash: View {
     @MainActor
     private func playSplash() async {
         if !reduceMotion {
-            withAnimation(.spring(response: 0.48, dampingFraction: 0.64)) {
+            withAnimation(.catalogueCompassEntrance) {
                 needleAngle = 0
             }
         }
 
         do {
-            try await Task.sleep(for: .milliseconds(1050))
+            try await Task.sleep(for: CatalogueSplashTiming.visibleDuration)
         } catch {
             return
         }
 
-        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) {
+        withAnimation(reduceMotion ? nil : .catalogueSplashExit) {
             isShowingSplash = false
         }
     }

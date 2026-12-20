@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		11067A2B292E724E00C73E4B /* PokedexAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11067A2A292E724E00C73E4B /* PokedexAppApp.swift */; };
+		44EB79B67DE940C0AC899F7B /* Animation+AppMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD6A8586BC524842A4399786 /* Animation+AppMotion.swift */; };
 		11067A2D292E724E00C73E4B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11067A2C292E724E00C73E4B /* ContentView.swift */; };
 		11067A2F292E725000C73E4B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 11067A2E292E725000C73E4B /* Assets.xcassets */; };
 		11067A32292E725000C73E4B /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 11067A31292E725000C73E4B /* Preview Assets.xcassets */; };
@@ -32,6 +33,7 @@
 /* Begin PBXFileReference section */
 		11067A27292E724E00C73E4B /* PokedexApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PokedexApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		11067A2A292E724E00C73E4B /* PokedexAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokedexAppApp.swift; sourceTree = "<group>"; };
+		BD6A8586BC524842A4399786 /* Animation+AppMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Animation+AppMotion.swift"; sourceTree = "<group>"; };
 		11067A2C292E724E00C73E4B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		11067A2E292E725000C73E4B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		11067A31292E725000C73E4B /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
@@ -90,6 +92,7 @@
 				11067A39292E72DA00C73E4B /* ViewModels */,
 				11067A38292E72D000C73E4B /* Views */,
 				11067A2A292E724E00C73E4B /* PokedexAppApp.swift */,
+				BD6A8586BC524842A4399786 /* Animation+AppMotion.swift */,
 				11067A2E292E725000C73E4B /* Assets.xcassets */,
 				11067A30292E725000C73E4B /* Preview Content */,
 			);
@@ -239,6 +242,7 @@
 				11067A3C292E72F700C73E4B /* Splash.swift in Sources */,
 				11067A48292E93A900C73E4B /* PokemonViewModel.swift in Sources */,
 				11067A2B292E724E00C73E4B /* PokedexAppApp.swift in Sources */,
+				44EB79B67DE940C0AC899F7B /* Animation+AppMotion.swift in Sources */,
 				11067A44292E8C0100C73E4B /* Helpers.swift in Sources */,
 				11067A53292EB6D700C73E4B /* BottomSheetView.swift in Sources */,
 				11067A51292EA82700C73E4B /* PokemonView.swift in Sources */,
